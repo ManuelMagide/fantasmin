@@ -2,7 +2,6 @@ import pygame
 from pygame.locals import *
 from base_sqlite import *
 from constantes import *
-from nivel import *
 
 pygame.init()
 

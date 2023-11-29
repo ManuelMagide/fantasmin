@@ -12,7 +12,6 @@ class Jugador:
         self.walk_l = Auxiliar.obtener_surface('parcial_juego\Imagenes\personaje\Owlet_Monster\Owlet_Monster_Walk_6.png', 6, 1,True)
         self.stay_r = Auxiliar.obtener_surface('parcial_juego\Imagenes\personaje\Owlet_Monster\Owlet_Monster_Idle_4.png', 4, 1)
         self.stay_l = Auxiliar.obtener_surface('parcial_juego\Imagenes\personaje\Owlet_Monster\Owlet_Monster_Idle_4.png', 4, 1, True)
-        self.dead = Auxiliar.obtener_surface('parcial_juego\Imagenes\personaje\Owlet_Monster\Owlet_Monster_Death_8.png', 8, 1)
         self.barra_vida = Auxiliar.obtener_surface_alreves('parcial_juego\Imagenes\imagen_2023-11-26_001341241 (3) (1) (1).png',2,3)
         self.animacion_barra = self.barra_vida
         self.image_vida = self.animacion_barra[0]

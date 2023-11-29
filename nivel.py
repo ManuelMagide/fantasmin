@@ -75,7 +75,7 @@ def nivel():
 
     personaje_princ = Jugador(x=600, y=500, speed_walk=5, frame_rate_ms=100, move_rate_ms=60, lista_estructuras=lista_estructuras)
 
-    enemigos = Enemigo.crear_lista_enemigos(cantidad=2, col=6, fil=1, speed=1, frame=50, move=20, jugador=personaje_princ, life=200, daño=3, bandera=True, tipo='normal')
+    enemigos = Enemigo.crear_lista_enemigos(cantidad=4, col=6, fil=1, speed=1, frame=50, move=20, jugador=personaje_princ, life=200, daño=3, bandera=True, tipo='normal')
 
     while True:
 
@@ -173,7 +173,7 @@ def nivel():
                 bandera_win = True
         
         if len(enemigos) <= 0 and tiempo_regresivo > 1 and tiempo_regresivo <= 50:
-            enemigos = Enemigo.crear_lista_enemigos(cantidad=7, col=6, fil=1, speed=1, frame=50, move=20, jugador=personaje_princ, life=200, daño=3, bandera=True, tipo='normal')
+            enemigos = Enemigo.crear_lista_enemigos(cantidad=8, col=6, fil=1, speed=1, frame=50, move=20, jugador=personaje_princ, life=200, daño=3, bandera=True, tipo='normal')
         elif len(enemigos) <= 0 and tiempo_regresivo == 0 and bandera_boss == True:
             sfx_channel_2.play(pygame.mixer.Sound("parcial_juego\Sonidos\jefe (mp3cut.net).mp3"))
             enemigos = Enemigo.crear_lista_enemigos(cantidad=1, col=4, fil=1, speed=3, frame=100, move=30, jugador=personaje_princ, life=3000, daño=5, bandera=False, tipo='boss')

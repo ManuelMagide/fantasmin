@@ -10,11 +10,11 @@ def main():
     estado = "menu_principal"
     puntaje = {}
     
-    running = True
-    while running:
+    correr = True
+    while correr:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                running = False
+                correr = False
         if estado == "menu_principal":
             estado = mostrar_menu(PANTALLA)
         elif estado == "nivel":
@@ -24,7 +24,7 @@ def main():
         elif estado == "puntajes":
             estado = leaderbord(PANTALLA)
         elif estado == "exit":
-            running = False
+            correr = False
             break
     pygame.quit()
 
