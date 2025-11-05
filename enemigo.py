@@ -100,12 +100,12 @@ class Enemigo():
 
         for i in range(cantidad):
             if bandera:
-                diccionario = Abeja('parcial_juego\Imagenes\enemigos\caro\S_Walk.png', col, fil, speed, frame, move, jugador, life, daño, tipo)
-                diccionario2 = Gato('parcial_juego\Imagenes\enemigos\gato\S_Walk.png', col, fil, speed, frame, move, jugador, life, daño, tipo)
+                diccionario = Abeja('Imagenes\enemigos\caro\S_Walk.png', col, fil, speed, frame, move, jugador, life, daño, tipo)
+                diccionario2 = Gato('Imagenes\enemigos\gato\S_Walk.png', col, fil, speed, frame, move, jugador, life, daño, tipo)
                 lista_enemigos.append(diccionario)
                 lista_enemigos.append(diccionario2)
             elif bandera == False:
-                diccionario3 = Boss('parcial_juego\Imagenes\soss\Pumpkin_portal2.png', col, fil, speed, frame, move, jugador, life, daño, tipo)
+                diccionario3 = Boss('Imagenes\soss\Pumpkin_portal2.png', col, fil, speed, frame, move, jugador, life, daño, tipo)
                 lista_enemigos.append(diccionario3)
         
         return lista_enemigos

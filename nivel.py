@@ -15,16 +15,16 @@ def nivel():
 
     pygame.display.set_caption('Fantasmin👻')
 
-    lapida = pygame.image.load('parcial_juego\Imagenes\soss\Tombstone1.png')
-    header = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\You_Lose\Window.png')
-    win = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\You_Win\Header.png')
-    lose = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\You_Lose\Header.png')
-    stars = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\You_Lose\Star_01.png')
-    score = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\You_Lose\Score.png')
-    play_again = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\You_Lose\Replay_BTN.png')
-    volver_menu = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\Level_Menu\Hangar_BTN.png')
-    stars_win = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\You_Lose\Star_03.png')
-    guardar_puntos = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\Rating\Ok_BTN.png')
+    lapida = pygame.image.load('Imagenes\soss\Tombstone1.png')
+    header = pygame.image.load('Imagenes\menu sprites\PNG\You_Lose\Window.png')
+    win = pygame.image.load('Imagenes\menu sprites\PNG\You_Win\Header.png')
+    lose = pygame.image.load('Imagenes\menu sprites\PNG\You_Lose\Header.png')
+    stars = pygame.image.load('Imagenes\menu sprites\PNG\You_Lose\Star_01.png')
+    score = pygame.image.load('Imagenes\menu sprites\PNG\You_Lose\Score.png')
+    play_again = pygame.image.load('Imagenes\menu sprites\PNG\You_Lose\Replay_BTN.png')
+    volver_menu = pygame.image.load('Imagenes\menu sprites\PNG\Level_Menu\Hangar_BTN.png')
+    stars_win = pygame.image.load('Imagenes\menu sprites\PNG\You_Lose\Star_03.png')
+    guardar_puntos = pygame.image.load('Imagenes\menu sprites\PNG\Rating\Ok_BTN.png')
 
     lose = pygame.transform.scale(lose, (175, 50))
     win = pygame.transform.scale(win, (175, 50))
@@ -50,7 +50,7 @@ def nivel():
     bandera_win = False
     bandera_lose = False
 
-    pygame.mixer.music.load("parcial_juego\Sonidos\- Overworld Day.mp3")
+    pygame.mixer.music.load("Sonidos\- Overworld Day.mp3")
     pygame.mixer.music.play(-1)
     pygame.mixer.music.set_volume(0.05)
 
@@ -61,7 +61,7 @@ def nivel():
 
     fuente = pygame.font.SysFont('Impact', 30)
 
-    fondo = pygame.image.load('parcial_juego\Imagenes\Fondo.jpg')
+    fondo = pygame.image.load('Imagenes\Fondo.jpg')
     fondo = pygame.transform.scale(fondo, (ANCHO_VENTANA, ALTO_VENTANA))
 
     lista_estructuras = []
@@ -138,11 +138,11 @@ def nivel():
         pantalla.blit(puntaje, (10, 10))
 
         #Creacion de items y utilizacion de listas
-        disparo_2 = Objeto(x=700, y=250, path='parcial_juego\Imagenes\items\PNG\Transperent\Icon36.png')
-        disparo_3 = Objeto(x=200, y=150, path='parcial_juego\Imagenes\items\PNG\Transperent\Icon37.png')
-        item_especial_1 = Objeto(x=300, y=700, path='parcial_juego\Imagenes\items\PNG\Transperent\Icon45.png')
-        item_especial_2 = Objeto(x=800, y=700, path='parcial_juego\Imagenes\items\PNG\Transperent\Icon46.png')
-        curacion = Objeto(x=600, y=500, path='parcial_juego\Imagenes\items\PNG\Transperent\Icon12.png')
+        disparo_2 = Objeto(x=700, y=250, path='Imagenes\items\PNG\Transperent\Icon36.png')
+        disparo_3 = Objeto(x=200, y=150, path='Imagenes\items\PNG\Transperent\Icon37.png')
+        item_especial_1 = Objeto(x=300, y=700, path='Imagenes\items\PNG\Transperent\Icon45.png')
+        item_especial_2 = Objeto(x=800, y=700, path='Imagenes\items\PNG\Transperent\Icon46.png')
+        curacion = Objeto(x=600, y=500, path='Imagenes\items\PNG\Transperent\Icon12.png')
 
         for proyectil in proyectiles:
             proyectil.update(delta_ms, enemigos)
@@ -161,13 +161,13 @@ def nivel():
             enemigo.draw(pantalla)
         #Manejar todo lo de los enemigos
             if enemigo.tipo == 'normal' and enemigo.vida_actual <= 0:
-                sfx_channel_5.play(pygame.mixer.Sound("parcial_juego\Sonidos\muerte (mp3cut.net).mp3"))
-                lista_objetos.append(Objeto(x=enemigo.rect.x, y=enemigo.rect.y, path='parcial_juego\Imagenes\Icon29 (2).png'))
+                sfx_channel_5.play(pygame.mixer.Sound("Sonidos\muerte (mp3cut.net).mp3"))
+                lista_objetos.append(Objeto(x=enemigo.rect.x, y=enemigo.rect.y, path='Imagenes\Icon29 (2).png'))
                 enemigos.remove(enemigo)
                 personaje_princ.puntaje += 100
             elif enemigo.tipo == 'boss' and enemigo.vida_actual <= 0:
-                sfx_channel_5.play(pygame.mixer.Sound("parcial_juego\Sonidos\muerte (mp3cut.net).mp3"))
-                lista_objetos.append(Objeto(x=enemigo.rect.x, y=enemigo.rect.y, path='parcial_juego\Imagenes\Icon1.png'))
+                sfx_channel_5.play(pygame.mixer.Sound("Sonidos\muerte (mp3cut.net).mp3"))
+                lista_objetos.append(Objeto(x=enemigo.rect.x, y=enemigo.rect.y, path='Imagenes\Icon1.png'))
                 enemigos.remove(enemigo)
                 personaje_princ.puntaje += 3000
                 bandera_win = True
@@ -175,7 +175,7 @@ def nivel():
         if len(enemigos) <= 0 and tiempo_regresivo > 1 and tiempo_regresivo <= 50:
             enemigos = Enemigo.crear_lista_enemigos(cantidad=8, col=6, fil=1, speed=1, frame=50, move=20, jugador=personaje_princ, life=200, daño=3, bandera=True, tipo='normal')
         elif len(enemigos) <= 0 and tiempo_regresivo == 0 and bandera_boss == True:
-            sfx_channel_2.play(pygame.mixer.Sound("parcial_juego\Sonidos\jefe (mp3cut.net).mp3"))
+            sfx_channel_2.play(pygame.mixer.Sound("Sonidos\jefe (mp3cut.net).mp3"))
             enemigos = Enemigo.crear_lista_enemigos(cantidad=1, col=4, fil=1, speed=3, frame=100, move=30, jugador=personaje_princ, life=3000, daño=5, bandera=False, tipo='boss')
             bandera_boss = False
 
@@ -217,14 +217,14 @@ def nivel():
             if dejar_item_1 == True:
                 item_especial_1.draw(pantalla)
                 if personaje_princ.hitbox['main'].colliderect(item_especial_1.rect):
-                    sfx_channel_4.play(pygame.mixer.Sound("parcial_juego\Sonidos\item_4 (mp3cut.net).mp3"))
+                    sfx_channel_4.play(pygame.mixer.Sound("Sonidos\item_4 (mp3cut.net).mp3"))
                     dejar_item_1 = False
                     item_especial_1.morir()
                     personaje_princ.tiempo_entre_disparos = 3500
             if dejar_item_2 == True:
                 item_especial_2.draw(pantalla)
                 if personaje_princ.hitbox['main'].colliderect(item_especial_2.rect):
-                    sfx_channel_4.play(pygame.mixer.Sound("parcial_juego\Sonidos\item_4 (mp3cut.net).mp3"))
+                    sfx_channel_4.play(pygame.mixer.Sound("Sonidos\item_4 (mp3cut.net).mp3"))
                     dejar_item_2 = False
                     item_especial_2.morir()
                     personaje_princ.speed_walk = 6
@@ -232,7 +232,7 @@ def nivel():
             if dejar_curacion == True:
                 curacion.draw(pantalla)
                 if personaje_princ.hitbox['main'].colliderect(curacion.rect):
-                    sfx_channel_4.play(pygame.mixer.Sound("parcial_juego\Sonidos\item_4 (mp3cut.net).mp3"))
+                    sfx_channel_4.play(pygame.mixer.Sound("Sonidos\item_4 (mp3cut.net).mp3"))
                     dejar_curacion = False
                     curacion.morir()
                     personaje_princ.vida_actual += 400
@@ -241,30 +241,30 @@ def nivel():
             if dejar_disparo_2 == True:
                 disparo_2.draw(pantalla)
                 if personaje_princ.hitbox['main'].colliderect(disparo_2.rect):
-                    sfx_channel_4.play(pygame.mixer.Sound("parcial_juego\Sonidos\item_4 (mp3cut.net).mp3"))
+                    sfx_channel_4.play(pygame.mixer.Sound("Sonidos\item_4 (mp3cut.net).mp3"))
                     bandera_disparo_2 = True
                     dejar_disparo_2 = False
                     disparo_2.morir()
             if dejar_disparo_3 == True:
                 disparo_3.draw(pantalla)
                 if personaje_princ.hitbox['main'].colliderect(disparo_3.rect):
-                    sfx_channel_4.play(pygame.mixer.Sound("parcial_juego\Sonidos\item_4 (mp3cut.net).mp3"))
+                    sfx_channel_4.play(pygame.mixer.Sound("Sonidos\item_4 (mp3cut.net).mp3"))
                     bandera_disparo_3 = True
                     dejar_disparo_3 = False
                     disparo_3.morir()
 
             if direccion_disparo is not None:
-                proyectil_nuevo = Proyectil(x=personaje_princ.rect.centerx, y=personaje_princ.rect.centery, velocidad=2, direccion=direccion_disparo, frame_rate_ms=50, move_rate_ms=40, player=personaje_princ, path='parcial_juego\Imagenes\Ship1_normal_flight_001.png', daño=100)
+                proyectil_nuevo = Proyectil(x=personaje_princ.rect.centerx, y=personaje_princ.rect.centery, velocidad=2, direccion=direccion_disparo, frame_rate_ms=50, move_rate_ms=40, player=personaje_princ, path='Imagenes\Ship1_normal_flight_001.png', daño=100)
                 proyectiles.append(proyectil_nuevo)
-                sfx_channel.play(pygame.mixer.Sound("parcial_juego\Sonidos\laser-rifle_uvJVY5a (mp3cut.net).mp3"))
+                sfx_channel.play(pygame.mixer.Sound("Sonidos\laser-rifle_uvJVY5a (mp3cut.net).mp3"))
                 if bandera_disparo_2 == True:
-                    proyectil_nuevo_dos = Proyectil(x=personaje_princ.rect.centerx - 5, y=personaje_princ.rect.centery - 5, velocidad=3, direccion=direccion_disparo, frame_rate_ms=50, move_rate_ms=40, player=personaje_princ, path='parcial_juego\Imagenes\Ship3_normal_flight_001.png', daño=50)
+                    proyectil_nuevo_dos = Proyectil(x=personaje_princ.rect.centerx - 5, y=personaje_princ.rect.centery - 5, velocidad=3, direccion=direccion_disparo, frame_rate_ms=50, move_rate_ms=40, player=personaje_princ, path='Imagenes\Ship3_normal_flight_001.png', daño=50)
                     proyectiles.append(proyectil_nuevo_dos)
-                    sfx_channel.play(pygame.mixer.Sound("parcial_juego\Sonidos\laser-rifle_uvJVY5a (mp3cut.net).mp3"))
+                    sfx_channel.play(pygame.mixer.Sound("Sonidos\laser-rifle_uvJVY5a (mp3cut.net).mp3"))
                 if bandera_disparo_3 == True:
-                    proyectil_nuevo_tres = Proyectil(x=personaje_princ.rect.centerx + 5, y=personaje_princ.rect.centery + 5, velocidad=1, direccion=direccion_disparo, frame_rate_ms=50, move_rate_ms=40, player=personaje_princ, path='parcial_juego\Imagenes\Ship5_normal_flight_002.png', daño=150)
+                    proyectil_nuevo_tres = Proyectil(x=personaje_princ.rect.centerx + 5, y=personaje_princ.rect.centery + 5, velocidad=1, direccion=direccion_disparo, frame_rate_ms=50, move_rate_ms=40, player=personaje_princ, path='Imagenes\Ship5_normal_flight_002.png', daño=150)
                     proyectiles.append(proyectil_nuevo_tres)
-                    sfx_channel.play(pygame.mixer.Sound("parcial_juego\Sonidos\laser-rifle_uvJVY5a (mp3cut.net).mp3"))
+                    sfx_channel.play(pygame.mixer.Sound("Sonidos\laser-rifle_uvJVY5a (mp3cut.net).mp3"))
 
         if bandera_win == True:
             pantalla.blit(header, (300, 250))

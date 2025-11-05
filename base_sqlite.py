@@ -2,7 +2,7 @@ import sqlite3
 
 def cargar_campo(nombre, puntaje):
     
-    with sqlite3.connect('parcial_juego/base_datos/data_base.db') as conexion:
+    with sqlite3.connect('base_datos/data_base.db') as conexion:
         try:
             sentencia = '''
                         insert into Score (nombre, puntaje) values (?,?)
@@ -16,7 +16,7 @@ def cargar_campo(nombre, puntaje):
 
 def saber_top10():
     
-    with sqlite3.connect('parcial_juego/base_datos/data_base.db') as conexion:
+    with sqlite3.connect('base_datos/data_base.db') as conexion:
         try:
             cursor = conexion.cursor()
             sentencia = 'SELECT nombre, puntaje FROM Score ORDER BY puntaje DESC LIMIT 10'

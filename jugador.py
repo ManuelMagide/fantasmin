@@ -8,11 +8,11 @@ pantalla = pygame.display.set_mode((ANCHO_VENTANA, ALTO_VENTANA))
 class Jugador:
 
     def __init__(self, x, y, speed_walk, frame_rate_ms, move_rate_ms, lista_estructuras) -> None:
-        self.walk_r = Auxiliar.obtener_surface('parcial_juego\Imagenes\personaje\Owlet_Monster\Owlet_Monster_Walk_6.png', 6, 1)
-        self.walk_l = Auxiliar.obtener_surface('parcial_juego\Imagenes\personaje\Owlet_Monster\Owlet_Monster_Walk_6.png', 6, 1,True)
-        self.stay_r = Auxiliar.obtener_surface('parcial_juego\Imagenes\personaje\Owlet_Monster\Owlet_Monster_Idle_4.png', 4, 1)
-        self.stay_l = Auxiliar.obtener_surface('parcial_juego\Imagenes\personaje\Owlet_Monster\Owlet_Monster_Idle_4.png', 4, 1, True)
-        self.barra_vida = Auxiliar.obtener_surface_alreves('parcial_juego\Imagenes\imagen_2023-11-26_001341241 (3) (1) (1).png',2,3)
+        self.walk_r = Auxiliar.obtener_surface('Imagenes\personaje\Owlet_Monster\Owlet_Monster_Walk_6.png', 6, 1)
+        self.walk_l = Auxiliar.obtener_surface('Imagenes\personaje\Owlet_Monster\Owlet_Monster_Walk_6.png', 6, 1,True)
+        self.stay_r = Auxiliar.obtener_surface('Imagenes\personaje\Owlet_Monster\Owlet_Monster_Idle_4.png', 4, 1)
+        self.stay_l = Auxiliar.obtener_surface('Imagenes\personaje\Owlet_Monster\Owlet_Monster_Idle_4.png', 4, 1, True)
+        self.barra_vida = Auxiliar.obtener_surface_alreves('Imagenes\imagen_2023-11-26_001341241 (3) (1) (1).png',2,3)
         self.animacion_barra = self.barra_vida
         self.image_vida = self.animacion_barra[0]
         self.rect_vida = self.image_vida.get_rect()
@@ -179,7 +179,7 @@ class Jugador:
         for objeto in lista_objetos:
             if self.hitbox['main'].colliderect(objeto.rect):
                 sfx_channel = pygame.mixer.Channel(7)
-                sfx_channel.play(pygame.mixer.Sound("parcial_juego\Sonidos\item_4 (mp3cut.net).mp3"))
+                sfx_channel.play(pygame.mixer.Sound("Sonidos\item_4 (mp3cut.net).mp3"))
                 self.puntaje += 150
                 lista_objetos.remove(objeto)
 
@@ -253,7 +253,7 @@ class Jugador:
             self.invulnerable = True
             self.tiempo_invulnerable = 0
         if self.vida_actual <= 0:
-            sfx_channel_6.play(pygame.mixer.Sound("parcial_juego\Sonidos\muerte (mp3cut.net).mp3"))
+            sfx_channel_6.play(pygame.mixer.Sound("Sonidos\muerte (mp3cut.net).mp3"))
 
     def morir(self):
         del self

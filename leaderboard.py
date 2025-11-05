@@ -9,7 +9,7 @@ def leaderbord(PANTALLA):
     clock = pygame.time.Clock()
     pygame.display.set_caption('Fantasmin👻')
 
-    fondo = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\Main_Menu\BG.png')
+    fondo = pygame.image.load('Imagenes\menu sprites\PNG\Main_Menu\BG.png')
     fondo = pygame.transform.scale(fondo, (PANTALLA))
 
     puntajes = saber_top10()

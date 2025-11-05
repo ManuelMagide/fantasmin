@@ -12,7 +12,7 @@ def mostrar_puntajes(puntaje_final, PANTALLA):
     clock = pygame.time.Clock()
     pygame.display.set_caption('Fantasmin👻')
 
-    fondo = pygame.image.load('parcial_juego\Imagenes\menu sprites\PNG\Main_Menu\BG.png')
+    fondo = pygame.image.load('Imagenes\menu sprites\PNG\Main_Menu\BG.png')
     fondo = pygame.transform.scale(fondo, (PANTALLA))
 
     ancho_boton = 300
