@@ -10,9 +10,9 @@ def mostrar_menu(ancho_alto_pantalla):
     clock = pygame.time.Clock()
     pygame.display.set_caption('Fantasmin👻')
 
-    ancho_boton = 100
-    alto_boton = 30
-    separacion_botones = 100
+    ancho_boton = PANTALLA[1] * 10 // 100
+    alto_boton = PANTALLA[1] * 3 // 100
+    separacion_botones = PANTALLA[1] * 10 // 100
     posicion_x = (ancho_alto_pantalla[0] - ancho_boton) // 2
     posicion_1 = ((ancho_alto_pantalla[1] - (alto_boton + separacion_botones) * 3) // 2) + separacion_botones * 3
     posicion_2 = posicion_1 + separacion_botones
